@@ -1,0 +1,32 @@
+services:
+  ctfd:
+    image: ctfd/ctfd:latest
+    ports:
+      - "8000:8000"
+    environment:
+      UPLOAD_FOLDER: /var/uploads
+      DATABASE_URL: sqlite:////var/CTFd/ctfd.db
+      LOG_FOLDER: /var/log/CTFd
+      ACCESS_LOG: "-"
+      ERROR_LOG: "-"
+      REVERSE_PROXY: "False"
+      SECRET_KEY: ${SECRET_KEY}
+    volumes:
+      - ./ctfd/data/CTFd:/var/CTFd
+      - ./ctfd/data/uploads:/var/uploads
+      - ./ctfd/data/logs:/var/log/CTFd
+
+  sqli:
+    build: ./challenges/sqli
+    ports:
+      - "5001:5000"
+
+  upload:
+    build: ./challenges/upload
+    ports:
+      - "5002:5000"
+
+  cmdi:
+    build: ./challenges/cmdi
+    ports:
+      - "5003:5000"
